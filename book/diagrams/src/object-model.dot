@@ -1,0 +1,22 @@
+digraph g {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.4, bgcolor="white", nodesep=0.6];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled,rounded", fillcolor="#eef3fb", color="#4a6fa5", margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+node [shape=record, style=filled]; edge [arrowhead=none];
+  hb [label="{HostBuild|PKG_NAME, PKG_HASH\l|Host/Prepare\lHost/Configure\lHost/Compile\lHost/Install\l}", fillcolor="#f1eafa", color="#7a5aa5"];
+  sp [label="{Source package|PKG_NAME, PKG_VERSION\lPKG_SOURCE, PKG_HASH\l|Build/Prepare\lBuild/Configure\lBuild/Compile\lBuild/InstallDev\l}"];
+  bp [label="{Binary package|SECTION, CATEGORY\lDEPENDS, PROVIDES\lVARIANT, ABI_VERSION\l|install, conffiles\lpostinst\l}"];
+  kp [label="{KernelPackage|KCONFIG\lFILES\lAUTOLOAD\l|}"];
+  t [label="{Target|BOARD, ARCH\lFEATURES\lKERNEL_PATCHVER\l|}", fillcolor="#e6f4e6", color="#4a8a4a"];
+  st [label="{Subtarget|SUBTARGET, CPU_TYPE\lDEFAULT_PACKAGES\l|}", fillcolor="#e6f4e6", color="#4a8a4a"];
+  d [label="{Device|DEVICE_DTS\lDEVICE_PACKAGES\lSUPPORTED_DEVICES\l|KERNEL, IMAGE/...\l}", fillcolor="#e6f4e6", color="#4a8a4a"];
+  im [label="{Image|file name\lfilesystem\l|pipeline of Build/... steps\l}", fillcolor="#fff4e0", color="#b5852b"];
+  sp -> bp [taillabel=" 1", headlabel="1..*  ", arrowtail=diamond, dir=back, label="  produces"];
+  kp -> bp [arrowhead=empty, label="  is a", constraint=false];
+  hb -> sp [style=dashed, arrowhead=vee, arrowtail=none, label="  may be part of"];
+  t -> st [arrowtail=diamond, dir=back, headlabel="0..*  "];
+  st -> d [arrowtail=diamond, dir=back, headlabel="1..*  "];
+  d -> im [arrowtail=diamond, dir=back, headlabel="1..*  "];
+  d -> bp [style=dashed, arrowhead=vee, label="selects", constraint=false];
+  {rank=same; bp; kp; st}
+}

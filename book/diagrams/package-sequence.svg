@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="868" height="550" viewBox="0 0 868 550" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<title>make package/hello-ubus/compile</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d6299"/></marker><marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#7d8fa8" stroke-width="1.5"/></marker></defs>
+<line x1="73.0" y1="62.0" x2="73.0" y2="488.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="199.0" y1="62.0" x2="199.0" y2="488.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="325.0" y1="62.0" x2="325.0" y2="488.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="543.0" y1="62.0" x2="543.0" y2="488.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="669.0" y1="62.0" x2="669.0" y2="488.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="795.0" y1="62.0" x2="795.0" y2="488.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="73.0" y1="106.0" x2="196.0" y2="106.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="136.0" y="101.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">compile</text>
+<line x1="199.0" y1="136.0" x2="666.0" y2="136.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="434.0" y="131.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">headers, libraries</text>
+<line x1="73.0" y1="166.0" x2="322.0" y2="166.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="199.0" y="161.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">compile</text>
+<line x1="325.0" y1="196.0" x2="540.0" y2="196.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="434.0" y="191.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">prepare: copy src/, apply patches</text>
+<line x1="325.0" y1="226.0" x2="540.0" y2="226.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="434.0" y="221.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">configure: CMake with cross file</text>
+<line x1="669.0" y1="256.0" x2="546.0" y2="256.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="606.0" y="251.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">sysroot</text>
+<line x1="325.0" y1="286.0" x2="540.0" y2="286.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="434.0" y="281.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">compile: ninja</text>
+<line x1="325.0" y1="316.0" x2="540.0" y2="316.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="434.0" y="311.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">install into ipkg-install</text>
+<line x1="325.0" y1="346.0" x2="666.0" y2="346.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="497.0" y="341.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">InstallDev (libraries only)</text>
+<line x1="325.0" y1="376.0" x2="540.0" y2="376.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="434.0" y="371.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">Package/install into ipkg-x86_64</text>
+<path d="M205.9,384.0 h230.1 l8,8 v12.0 h-238.1 z" fill="#fffbe6" stroke="#c9b458"/>
+<text x="325.0" y="397.5" text-anchor="middle" font-size="9.5" font-style="italic" fill="#4d4520">strip, library check, scripts, file lists</text>
+<line x1="325.0" y1="442.0" x2="792.0" y2="442.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="560.0" y="437.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">apk mkpkg</text>
+<line x1="795.0" y1="472.0" x2="76.0" y2="472.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="434.0" y="467.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">hello-ubus-1.0.0-r1.apk</text>
+<rect x="18.0" y="18" width="110.0" height="44" rx="7" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="73.0" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">make</text>
+<rect x="144.0" y="18" width="110.0" height="44" rx="7" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.2"/>
+<text x="199.0" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Dependencies</text>
+<text x="199.0" y="51.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">libubox, ubus</text>
+<rect x="270.0" y="18" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="325.0" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">package.mk</text>
+<rect x="488.0" y="18" width="110.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="543.0" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">build_dir</text>
+<rect x="614.0" y="18" width="110.0" height="44" rx="7" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.2"/>
+<text x="669.0" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">staging_dir</text>
+<rect x="740.0" y="18" width="110.0" height="44" rx="7" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.2"/>
+<text x="795.0" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">bin/packages</text>
+<rect x="18.0" y="488" width="110.0" height="44" rx="7" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="73.0" y="514.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">make</text>
+<rect x="144.0" y="488" width="110.0" height="44" rx="7" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.2"/>
+<text x="199.0" y="506.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Dependencies</text>
+<text x="199.0" y="521.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">libubox, ubus</text>
+<rect x="270.0" y="488" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="325.0" y="514.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">package.mk</text>
+<rect x="488.0" y="488" width="110.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="543.0" y="514.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">build_dir</text>
+<rect x="614.0" y="488" width="110.0" height="44" rx="7" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.2"/>
+<text x="669.0" y="514.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">staging_dir</text>
+<rect x="740.0" y="488" width="110.0" height="44" rx="7" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.2"/>
+<text x="795.0" y="514.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">bin/packages</text>
+</svg>

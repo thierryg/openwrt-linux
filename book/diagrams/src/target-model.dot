@@ -1,0 +1,14 @@
+digraph g {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.4, bgcolor="white"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled,rounded", fillcolor="#eef3fb", color="#4a6fa5", margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+node [shape=record, style=filled]; edge [arrowhead=none];
+  t [label="{Target: mediatek|KERNEL_PATCHVER = 6.12\lFEATURES = nand emmc ...\lDEFAULT_PACKAGES\l}"];
+  s1 [label="{Subtarget: filogic|ARCH = aarch64\lCPU_TYPE = cortex-a53\lconfig-6.12\l}"]; s2 [label="{Subtarget: mt7622|...}"]; s3 [label="{Subtarget: mt7623|...}"];
+  df [label="{Device/Default|KERNEL, IMAGES\lFILESYSTEMS\l}", fillcolor="#f1eafa", color="#7a5aa5"];
+  d1 [label="{Device: openwrt_one|DEVICE_DTS = mt7981b-openwrt-one\lDEVICE_PACKAGES\lARTIFACTS\l}", fillcolor="#e6f4e6", color="#4a8a4a"]; d2 [label="{Device: ...|several hundred}", fillcolor="#e6f4e6", color="#4a8a4a"];
+  dt [label="{Device tree|compatible = \"openwrt,one\"\lpartitions, nvmem\l}", fillcolor="#fff4e0", color="#b5852b"]; k [label="{Kernel binary|one per subtarget\l}", fillcolor="#fff4e0", color="#b5852b"]; i [label="{Images|sysupgrade.itb\lfactory.ubi\l}", fillcolor="#fff4e0", color="#b5852b"];
+  t -> s1 [dir=back, arrowtail=diamond]; t -> s2 [dir=back, arrowtail=diamond]; t -> s3 [dir=back, arrowtail=diamond];
+  s1 -> d1 [dir=back, arrowtail=diamond]; s1 -> d2 [dir=back, arrowtail=diamond]; s1 -> k [arrowhead=vee, label=" builds"];
+  d1 -> df [arrowhead=empty, label="  extends"]; d1 -> dt [arrowhead=vee]; d1 -> i [arrowhead=vee, label="  creates"];
+}

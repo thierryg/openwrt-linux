@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs at the first boot after flashing AND after every sysupgrade, then is
+# deleted because it exits 0. Change only values that are still the default,
+# or the upgrade overwrites the user's settings.
+[ "$(uci -q get system.@system[0].hostname)" = "OpenWrt" ] &&
+	uci set system.@system[0].hostname='owrt-lab'
+[ "$(uci -q get hello.main.greeting)" = "hello" ] &&
+	uci set hello.main.greeting='bonjour'
+uci commit system
+uci commit hello
+exit 0

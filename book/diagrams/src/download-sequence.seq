@@ -1,0 +1,22 @@
+title: Download of a source archive
+participant R "Recipe rule\n(download.mk)" host
+participant D "download.pl" app
+participant L "dl/" kernel
+participant M "Own mirrors" peer
+participant U "Upstream\n(PKG_SOURCE_URL)" peer
+participant O "OpenWrt\nmirrors" peer
+R -> L : is the file present?
+L --> R : no
+R -> D : file, hash, URLs
+D -> M : GET
+M --> D : 404
+D -> U : GET
+U --> D : data
+D -> D : compute SHA-256 while saving
+phase : hash differs
+D -> D : delete the file
+D -> O : GET
+O --> D : data
+phase : hash matches
+D -> L : move into dl/
+D --> R : success

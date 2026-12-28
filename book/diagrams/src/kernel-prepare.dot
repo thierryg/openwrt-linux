@@ -1,0 +1,7 @@
+digraph g {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.4, bgcolor="white"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled,rounded", fillcolor="#eef3fb", color="#4a6fa5", margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+  v [label="generic/kernel-6.12\nversion and hash"]; a [label="linux-6.12.122.tar.xz"]; u [label="Unpack", fillcolor="#fff4e0", color="#b5852b"]; f [label="Copy files\ngeneric/files, target files*", fillcolor="#fff4e0", color="#b5852b"]; p1 [label="backport-6.12 (272)", fillcolor="#fff4e0", color="#b5852b"]; p2 [label="pending-6.12 (153)", fillcolor="#fff4e0", color="#b5852b"]; p3 [label="hack-6.12 (57)", fillcolor="#fff4e0", color="#b5852b"]; p4 [label="target patches-6.12", fillcolor="#fff4e0", color="#b5852b"]; t [label="build_dir/.../linux-6.12.122\npatched tree", fillcolor="#e6f4e6", color="#4a8a4a"]; c [label="Configure"];
+  v -> a -> u -> f; f -> p1 -> p2 -> p3 -> p4 [label=" "]; p4 -> t -> c; {rank=same; v; a} {rank=same; u; f} {rank=same; p1; p2} {rank=same; p3; p4} 
+}

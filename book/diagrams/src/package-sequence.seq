@@ -1,0 +1,20 @@
+title: make package/hello-ubus/compile
+participant U "make" host
+participant D "Dependencies\nlibubox, ubus" peer
+participant E "package.mk" app
+participant B "build_dir" kernel
+participant S "staging_dir" ctrl
+participant O "bin/packages" peer
+U -> D : compile
+D -> S : headers, libraries
+U -> E : compile
+E -> B : prepare: copy src/, apply patches
+E -> B : configure: CMake with cross file
+S --> B : sysroot
+E -> B : compile: ninja
+E -> B : install into ipkg-install
+E -> S : InstallDev (libraries only)
+E -> B : Package/install into ipkg-x86_64
+note E : strip, library check, scripts, file lists
+E -> O : apk mkpkg
+O --> U : hello-ubus-1.0.0-r1.apk

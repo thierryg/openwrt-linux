@@ -1,0 +1,9 @@
+digraph g {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.4, bgcolor="white"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled,rounded", fillcolor="#eef3fb", color="#4a6fa5", margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+node [shape=record, style=filled]; edge [arrowhead=none];
+  f [label="{FIT: sysupgrade.itb|magic d00dfeed\ldescription, timestamp\l}"]; c [label="{configurations / config-1|kernel = kernel-1\lfdt = fdt-1\lloadables = rootfs-1\l}", fillcolor="#f1eafa", color="#7a5aa5"];
+  k [label="{images / kernel-1|compression = gzip\lload = 0x44000000\lhash: crc32, sha1\l}", fillcolor="#e6f4e6", color="#4a8a4a"]; d [label="{images / fdt-1|device tree\lload = 0x43f00000\lhash: crc32, sha1\l}", fillcolor="#e6f4e6", color="#4a8a4a"]; r [label="{images / rootfs-1|type = filesystem\lSquashFS\lhash: crc32, sha1\l}", fillcolor="#e6f4e6", color="#4a8a4a"]; m [label="{fwtool trailer|JSON metadata\loptional signature\l}", fillcolor="#fff4e0", color="#b5852b"];
+  f -> c [dir=back, arrowtail=diamond]; c -> k [arrowhead=vee, style=dashed]; c -> d [arrowhead=vee, style=dashed]; c -> r [arrowhead=vee, style=dashed]; f -> m [label=" appended after"];
+}

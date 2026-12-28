@@ -1,0 +1,7 @@
+digraph g {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.4, bgcolor="white"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled,rounded", fillcolor="#eef3fb", color="#4a6fa5", margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+  fc [label="feeds.conf\nor feeds.conf.default"]; r1 [label="Git repositories", fillcolor="#f1eafa", color="#7a5aa5"]; fd [label="feeds/<name>/\nrecipes", fillcolor="#fff4e0", color="#b5852b"]; ix [label="feeds/<name>.index\nmetadata", fillcolor="#fff4e0", color="#b5852b"]; ln [label="package/feeds/<name>/\nsymlinks", fillcolor="#e6f4e6", color="#4a8a4a"]; sc [label="Metadata scan\nmenu, dependencies"];
+  fc -> fd [label="feeds update"]; r1 -> fd [label="clone, checkout"]; fd -> ix [label="scan"]; ix -> ln [label="feeds install"]; ln -> sc; fd -> ln [style=dashed, dir=back, label="link target"];
+}

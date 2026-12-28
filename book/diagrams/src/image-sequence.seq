@@ -1,0 +1,19 @@
+title: From packages to images
+participant P "package/install" app
+participant A "apk (host)" ctrl
+participant R "root-<board>" kernel
+participant I "image.mk" app
+participant B "bin/targets" peer
+P -> A : add packages (no scripts)
+A -> R : files and database
+P -> R : keep a copy as root.orig-<board>
+P -> R : copy files/ overlay
+P -> R : run postinst with IPKG_INSTROOT
+P -> R : enable init scripts, set timestamps
+P --> I : root filesystem ready
+I -> R : mksquashfs
+R --> I : root.squashfs
+I -> I : KERNEL recipe per device
+I -> I : IMAGE recipe: append, pad, fit
+I -> I : append-metadata, sign
+I -> B : images, manifest, SBOM

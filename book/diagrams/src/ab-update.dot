@@ -1,0 +1,7 @@
+digraph g {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.4, bgcolor="white"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled,rounded", fillcolor="#eef3fb", color="#4a6fa5", margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+  a [label="Slot A active", shape=oval, fillcolor="#e6f4e6", color="#4a8a4a"]; w [label="Write new image\nto slot B"]; t [label="Set: try B,\nbootcount = 0"]; b [label="Boot loader starts B\nbootcount + 1", fillcolor="#fff4e0", color="#b5852b"]; h [label="Health check OK?", shape=diamond, style=filled]; c [label="Confirm: B active\nreset counter", fillcolor="#e6f4e6", color="#4a8a4a"]; l [label="bootcount > bootlimit?", shape=diamond, style=filled]; r [label="altbootcmd:\nreturn to A", fillcolor="#fdecea", color="#b03a2e"];
+  a -> w -> t -> b -> h; h -> c [label="yes"]; h -> l [label="no, or watchdog reset"]; l -> b [label="no"]; l -> r [label="yes"]; r -> a [style=dashed];
+}

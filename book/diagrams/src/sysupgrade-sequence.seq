@@ -1,0 +1,21 @@
+title: sysupgrade
+participant U "User" peer
+participant S "sysupgrade" app
+participant P "procd" ctrl
+participant G "stage2\n(RAM filesystem)" kernel
+participant F "Flash" host
+participant N "New system" app
+U -> S : sysupgrade image
+S -> S : copy image to /tmp
+S -> S : check signature, metadata, platform
+S -> S : save files to /tmp/sysupgrade.tgz
+S -> P : ubus call system sysupgrade
+P -> P : stop services
+P -> G : exec stage2
+G -> G : terminate processes, switch to RAM
+G -> F : platform_do_upgrade
+G -> F : store configuration archive
+G -> N : reboot
+N -> F : mount_root: create overlay
+F --> N : restore sysupgrade.tgz
+N -> N : run uci-defaults

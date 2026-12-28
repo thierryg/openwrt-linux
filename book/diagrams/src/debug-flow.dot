@@ -1,0 +1,8 @@
+digraph g {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.4, bgcolor="white"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled,rounded", fillcolor="#eef3fb", color="#4a6fa5", margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+  a [label="Build failed", shape=oval, fillcolor="#fdecea", color="#b03a2e"]; b [label="make -j1 V=s\nfind the first error"]; q1 [label="Which stage?", shape=diamond, style=filled];
+  d [label="download\ncheck URL, hash, mirror"]; p [label="prepare\nrebase patches with quilt"]; c [label="configure\nread config.log,\nCMakeError.log"]; m [label="compile\ncheck flags, headers,\nPKG_BUILD_PARALLEL"]; k [label="package\nmissing library in DEPENDS"]; i [label="image\nsize limit, missing file"]; f [label="clean + compile\nof this package only", fillcolor="#fff4e0", color="#b5852b"]; ok [label="Build in a clean tree", fillcolor="#e6f4e6", color="#4a8a4a"];
+  a -> b -> q1; q1 -> d; q1 -> p; q1 -> c; q1 -> m; q1 -> k; q1 -> i; d -> f; p -> f; c -> f; m -> f; k -> f; i -> f; f -> ok;
+}

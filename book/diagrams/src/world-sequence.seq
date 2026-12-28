@@ -1,0 +1,23 @@
+title: Sequence of make world
+participant M "make world" host
+participant T "tools/\ntoolchain/" ctrl
+participant K "target/linux" kernel
+participant P "package/" app
+participant B "bin/" peer
+M -> T : tools/compile, toolchain/compile
+T --> M : host tools, cross compiler
+M -> K : target/compile
+note K : unpack, patch, configure, vmlinux, modules
+K --> M : .ko files, vermagic
+M -> P : package/compile
+note P : compile in dependency order
+P -> B : .apk files
+M -> P : package/install
+note P : root filesystem in root-<board>
+P --> M : root filesystem
+M -> K : target/install
+note K : final kernel, initramfs, image recipes
+K -> B : firmware images
+M -> P : package/index
+P -> B : signed packages.adb
+M -> B : profiles.json, sha256sums

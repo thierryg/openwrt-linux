@@ -1,0 +1,7 @@
+# Third-party reference PDFs: kept locally, never redistributed
+book/other/
+
+# Converter working files
+build/
+__pycache__/
+*.pyc

@@ -1,0 +1,14 @@
+title: Separate build and signing
+participant C "Build job" app
+participant A "Artifact store" peer
+participant S "Signing job" ctrl
+participant H "HSM" kernel
+participant R "Release server" peer
+C -> A : unsigned images, index, hashes
+S -> A : fetch
+A --> S : files
+S -> S : verify origin and hashes
+S -> H : sign digest
+H --> S : signature
+S -> R : signed images and index
+note H : private key never leaves

@@ -1,0 +1,15 @@
+digraph g {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.4, bgcolor="white"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled,rounded", fillcolor="#eef3fb", color="#4a6fa5", margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+  subgraph cluster_b { label="Verified boot (not configured by default)"; style="rounded"; color="#9aa7b8"; fontcolor="#33475b";
+    fuse [label="Key hash in SoC fuses", fillcolor="#fdecea", color="#b03a2e"]; bl [label="BL2, BL31, U-Boot\nsigned", fillcolor="#fdecea", color="#b03a2e"]; fit [label="Signed FIT configuration\nkernel, DTB", fillcolor="#fdecea", color="#b03a2e"]; root [label="Root filesystem\nin FIT, or dm-verity", fillcolor="#fdecea", color="#b03a2e"]; fuse -> bl -> fit -> root [label="verifies"];
+  }
+  subgraph cluster_u { label="Update (image signature optional)"; style="rounded"; color="#9aa7b8"; fontcolor="#33475b";
+    ik [label="Image public key\n/etc/opkg/keys", fillcolor="#fff4e0", color="#b5852b"]; im [label="sysupgrade image\nusign + ucert", fillcolor="#fff4e0", color="#b5852b"]; ik -> im [label="verifies"];
+  }
+  subgraph cluster_p { label="Packages (enforced)"; style="rounded"; color="#9aa7b8"; fontcolor="#33475b";
+    ak [label="Repository public key\n/etc/apk/keys", fillcolor="#e6f4e6", color="#4a8a4a"]; ix [label="packages.adb\nsigned index", fillcolor="#e6f4e6", color="#4a8a4a"]; pk [label=".apk files", fillcolor="#e6f4e6", color="#4a8a4a"]; ak -> ix [label="verifies"]; ix -> pk [label="contains hashes"];
+  }
+  root -> ik [style=dashed, label="contains"]; root -> ak [style=dashed, label="contains"];
+}

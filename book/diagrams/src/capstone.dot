@@ -1,0 +1,7 @@
+digraph g {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.4, bgcolor="white"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled,rounded", fillcolor="#eef3fb", color="#4a6fa5", margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+  pin [label="openwrt.commit\nfeeds.conf"]; seed [label="openwrt-one.seed"]; feed [label="feed/\nhello-ubus,\ngateway-defaults"]; b [label="build.sh\nfeeds, defconfig,\nseed check, make", fillcolor="#fff4e0", color="#b5852b"]; img [label="sysupgrade.itb\nfactory.ubi", fillcolor="#e6f4e6", color="#4a8a4a"]; rec [label="initramfs.itb\nrecovery", fillcolor="#e6f4e6", color="#4a8a4a"]; doc [label="manifest, SBOM,\nbuildinfo, vermagic", fillcolor="#e6f4e6", color="#4a8a4a"]; repo [label="Package repository", fillcolor="#e6f4e6", color="#4a8a4a"]; sign [label="Signing job", fillcolor="#fdecea", color="#b03a2e"]; dev [label="Gateway"];
+  pin -> b; seed -> b; feed -> b; b -> img; b -> rec; b -> doc; b -> repo; img -> sign; repo -> sign; sign -> dev [label="update"]; rec -> dev [label="production"];
+}

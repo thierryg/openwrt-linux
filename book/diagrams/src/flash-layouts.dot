@@ -1,0 +1,10 @@
+digraph g {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.4, bgcolor="white"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled,rounded", fillcolor="#eef3fb", color="#4a6fa5", margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+  a [shape=plaintext, style="", label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BORDER="0"><B>SPI-NOR, 16 MiB (ath79)</B></TD></TR><TR><TD BGCOLOR="#eeeeee" HEIGHT="24" WIDTH="190">u-boot</TD></TR><TR><TD BGCOLOR="#dbe6f7" HEIGHT="40" WIDTH="190">firmware: kernel (raw)</TD></TR><TR><TD BGCOLOR="#d5edd5" HEIGHT="60" WIDTH="190">firmware: SquashFS</TD></TR><TR><TD BGCOLOR="#ffe9c2" HEIGHT="44" WIDTH="190">firmware: JFFS2 overlay</TD></TR><TR><TD BGCOLOR="#eeeeee" HEIGHT="24" WIDTH="190">art (calibration)</TD></TR></TABLE>>];
+  b [shape=plaintext, style="", label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BORDER="0"><B>NAND, 256 MiB (OpenWrt One)</B></TD></TR><TR><TD BGCOLOR="#eeeeee" HEIGHT="24" WIDTH="190">bl2, 1 MiB</TD></TR><TR><TD BGCOLOR="#eeeeee" HEIGHT="24" WIDTH="190">UBI: fip (BL31, U-Boot)</TD></TR><TR><TD BGCOLOR="#eeeeee" HEIGHT="24" WIDTH="190">UBI: ubootenv, ubootenv2</TD></TR><TR><TD BGCOLOR="#e4d8f5" HEIGHT="30" WIDTH="190">UBI: recovery (initramfs)</TD></TR><TR><TD BGCOLOR="#d5edd5" HEIGHT="50" WIDTH="190">UBI: fit (kernel, DTB, SquashFS)</TD></TR><TR><TD BGCOLOR="#ffe9c2" HEIGHT="40" WIDTH="190">UBI: rootfs_data (UBIFS overlay)</TD></TR></TABLE>>];
+  c [shape=plaintext, style="", label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BORDER="0"><B>Disk (x86)</B></TD></TR><TR><TD BGCOLOR="#eeeeee" HEIGHT="24" WIDTH="190">MBR, GRUB core</TD></TR><TR><TD BGCOLOR="#dbe6f7" HEIGHT="40" WIDTH="190">Partition 1: boot, kernel</TD></TR><TR><TD BGCOLOR="#d5edd5" HEIGHT="60" WIDTH="190">Partition 2: SquashFS</TD></TR><TR><TD BGCOLOR="#ffe9c2" HEIGHT="44" WIDTH="190">Partition 2, rest: ext4/F2FS overlay</TD></TR></TABLE>>];
+  {rank=same; a; b; c}
+  a -> b -> c [style=invis];
+}

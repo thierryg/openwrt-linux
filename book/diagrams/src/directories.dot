@@ -1,0 +1,13 @@
+digraph g {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.4, bgcolor="white"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled,rounded", fillcolor="#eef3fb", color="#4a6fa5", margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+  git [label="Git tree\npackage/ target/ tools/ toolchain/ include/"];
+  feeds [label="feeds/\nexternal recipes"]; dl [label="dl/\nsource archives"]; tmp [label="tmp/\nmetadata, Kconfig", fillcolor="#f1eafa", color="#7a5aa5"];
+  bh [label="build_dir/host\ntools", fillcolor="#fff4e0", color="#b5852b"]; bt [label="build_dir/toolchain-*\nbinutils, gcc, libc", fillcolor="#fff4e0", color="#b5852b"]; bg [label="build_dir/target-*\npackages, kernel, root", fillcolor="#fff4e0", color="#b5852b"];
+  sh [label="staging_dir/host\nhost programs", fillcolor="#e6f4e6", color="#4a8a4a"]; st [label="staging_dir/toolchain-*\ncross compiler", fillcolor="#e6f4e6", color="#4a8a4a"]; sg [label="staging_dir/target-*\nheaders, libraries", fillcolor="#e6f4e6", color="#4a8a4a"];
+  bin [label="bin/\nimages, packages", fillcolor="#e6f4e6", color="#4a8a4a"];
+  feeds -> git [label="symlinks"]; git -> tmp [label="scan"]; git -> bh; dl -> bh; dl -> bt; dl -> bg;
+  bh -> sh [label="install"]; bt -> st [label="install"]; bg -> sg [label="InstallDev"]; bg -> bin [label="package, image"];
+  sh -> bt [label="used by", style=dashed]; st -> bg [label="used by", style=dashed]; sg -> bg [label="used by", style=dashed]; tmp -> bg [label="order"];
+}

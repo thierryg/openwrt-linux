@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1223" height="610" viewBox="0 0 1223 610" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<title>sysupgrade</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d6299"/></marker><marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#7d8fa8" stroke-width="1.5"/></marker></defs>
+<line x1="73.0" y1="62.0" x2="73.0" y2="548.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="199.0" y1="62.0" x2="199.0" y2="548.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="454.8" y1="62.0" x2="454.8" y2="548.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="589.3" y1="62.0" x2="589.3" y2="548.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="839.2" y1="62.0" x2="839.2" y2="548.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="1016.1" y1="62.0" x2="1016.1" y2="548.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="73.0" y1="106.0" x2="196.0" y2="106.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="136.0" y="101.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">sysupgrade image</text>
+<path d="M199.0,124.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="233.0" y="133.0" font-size="10.5" fill="#1d1d1f">copy image to /tmp</text>
+<path d="M199.0,160.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="233.0" y="169.0" font-size="10.5" fill="#1d1d1f">check signature, metadata, platform</text>
+<path d="M199.0,196.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="233.0" y="205.0" font-size="10.5" fill="#1d1d1f">save files to /tmp/sysupgrade.tgz</text>
+<line x1="199.0" y1="244.0" x2="451.8" y2="244.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="326.9" y="239.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">ubus call system sysupgrade</text>
+<path d="M454.8,262.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="488.8" y="271.0" font-size="10.5" fill="#1d1d1f">stop services</text>
+<line x1="454.8" y1="310.0" x2="586.3" y2="310.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="522.1" y="305.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">exec stage2</text>
+<path d="M589.3,328.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="623.3" y="337.0" font-size="10.5" fill="#1d1d1f">terminate processes, switch to RAM</text>
+<line x1="589.3" y1="376.0" x2="836.2" y2="376.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="714.3" y="371.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">platform_do_upgrade</text>
+<line x1="589.3" y1="406.0" x2="836.2" y2="406.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="714.3" y="401.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">store configuration archive</text>
+<line x1="589.3" y1="436.0" x2="1013.1" y2="436.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="802.7" y="431.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">reboot</text>
+<line x1="1016.1" y1="466.0" x2="842.2" y2="466.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="927.7" y="461.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">mount_root: create overlay</text>
+<line x1="839.2" y1="496.0" x2="1013.1" y2="496.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="927.7" y="491.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">restore sysupgrade.tgz</text>
+<path d="M1016.1,514.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="1050.1" y="523.0" font-size="10.5" fill="#1d1d1f">run uci-defaults</text>
+<rect x="18.0" y="18" width="110.0" height="44" rx="7" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.2"/>
+<text x="73.0" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">User</text>
+<rect x="144.0" y="18" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="199.0" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">sysupgrade</text>
+<rect x="399.8" y="18" width="110.0" height="44" rx="7" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.2"/>
+<text x="454.8" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">procd</text>
+<rect x="525.8" y="18" width="127.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="589.3" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">stage2</text>
+<text x="589.3" y="51.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">(RAM filesystem)</text>
+<rect x="784.2" y="18" width="110.0" height="44" rx="7" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="839.2" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Flash</text>
+<rect x="961.1" y="18" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="1016.1" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">New system</text>
+<rect x="18.0" y="548" width="110.0" height="44" rx="7" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.2"/>
+<text x="73.0" y="574.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">User</text>
+<rect x="144.0" y="548" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="199.0" y="574.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">sysupgrade</text>
+<rect x="399.8" y="548" width="110.0" height="44" rx="7" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.2"/>
+<text x="454.8" y="574.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">procd</text>
+<rect x="525.8" y="548" width="127.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="589.3" y="566.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">stage2</text>
+<text x="589.3" y="581.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">(RAM filesystem)</text>
+<rect x="784.2" y="548" width="110.0" height="44" rx="7" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="839.2" y="574.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Flash</text>
+<rect x="961.1" y="548" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="1016.1" y="574.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">New system</text>
+</svg>

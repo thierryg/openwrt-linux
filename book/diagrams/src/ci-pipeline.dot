@@ -1,0 +1,7 @@
+digraph g {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=0.3, ranksep=0.4, bgcolor="white"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled,rounded", fillcolor="#eef3fb", color="#4a6fa5", margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+  c [label="Commit in feed", shape=oval]; l [label="1. Lint and unit tests\nseconds"]; p [label="2. Packages with SDK\nminutes", fillcolor="#fff4e0", color="#b5852b"]; i [label="3. Image and QEMU boot,\nupgrade test", fillcolor="#fff4e0", color="#b5852b"]; m [label="Merge", fillcolor="#e6f4e6", color="#4a8a4a"]; n [label="4. Nightly full build\nall devices", fillcolor="#fff4e0", color="#b5852b"]; h [label="5. Hardware tests", fillcolor="#fff4e0", color="#b5852b"]; s [label="Sign", fillcolor="#fdecea", color="#b03a2e"]; r [label="Release", fillcolor="#e6f4e6", color="#4a8a4a"];
+  c -> l -> p -> i -> m; m -> n -> h -> s -> r; i -> c [label="failure: logs/ as artifact", style=dashed, constraint=false]; {rank=same; c; l; p} {rank=same; i; m; n} {rank=same; h; s; r} 
+}
